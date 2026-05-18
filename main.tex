@@ -1,0 +1,548 @@
+\documentclass[10pt,a4paper,oneside]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{stmaryrd}
+\usepackage{cmll}
+\usepackage{mathrsfs}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm,bindingoffset=0cm]{geometry}
+\usepackage{proof}
+\usepackage{multicol}
+\usepackage{mathabx}
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem,tabularx}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{subcaption}
+\usepackage{float}
+
+\makeatother
+
+\usepackage{minted}
+
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+    \Large \textbf{Лабораторная работа №4.2}\\[0.5cm]
+    \large \textbf{Вариант 61}\\[2cm]
+
+    \large \textbf{Рокачевский Григорий Александрович}\\[0.5cm]
+    \large \textbf{M3234}
+\end{center}
+\end{titlepage}
+
+$$
+f(x) = \begin{cases} 
+            3x - 1 \text{, \hspace{5pt}} x \in [0, 1) \\
+            1 \text{, \hspace{5pt}} x \in [1, 3]
+
+        \end{cases}
+$$
+
+\section*{Аналитический метод}
+
+\subsection*{Общий тригонометрический ряд Фурье}
+
+Построим график нашей функции:
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/graph1.png}
+\end{figure}
+
+По ней построим периодичную функцию $\tilde{f}$.
+
+В точках склейки периодов возможны разрывы и неоднозначность задания значения функции. Но это множество точек имеет меру ноль, поэтому можем просто забыть про эти точки, а коэффициенты Фурье от этого не изменятся.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/graph2.png}
+\end{figure}
+
+Период у нашей функции $3$. Отнормируем ее, чтобы период был $2\pi$:
+
+$$x \in [0, 3] \implies \dfrac{2\pi}{3}x \in [0, 2\pi]$$
+
+Тогда ряд Фурье:
+
+$$\dfrac{a_0}{2} + \sum_{k = 1}^{\infty}a_k\cos{\dfrac{2\pi kx}{3}} + b_k\sin{\dfrac{2\pi kx}{3}}$$
+
+Для поиска $a_k$ и $b_k$ воспользуемся формулами:
+
+$$a_k = \dfrac{2}{T}\int_{0}^{T}f(x)\cos{\dfrac{2\pi kx}{3}} dx$$
+$$b_k = \dfrac{2}{T}\int_{0}^{T}f(x)\sin{\dfrac{2\pi kx}{3}} dx$$
+
+Тогда:
+$$
+\begin{aligned}
+a_k &= \dfrac{2}{3}\int_{0}^{3}f(x)\cos{\dfrac{2\pi kx}{3}} dx = \\
+&= \dfrac{2}{3} \Big(\int_{0}^{1}(3x - 1)\cos{\dfrac{2\pi kx}{3}} dx + \int_{1}^{3}\cos{\dfrac{2\pi kx}{3}} dx\Big)
+\end{aligned}
+$$
+
+Посчитаем интегральчики:
+
+$$\int_{1}^{3}\cos{\dfrac{2\pi kx}{3}}dx = \dfrac{3}{2\pi k}\sin{\dfrac{2\pi kx}{3}} \Big|_1^3 =  
+\dfrac{3}{2\pi k}\sin{2\pi k} - \dfrac{3}{2\pi k}\sin{\dfrac{2\pi k}{3}} = - \dfrac{3}{2\pi k}\sin{\dfrac{2\pi k}{3}}$$
+
+$$
+\int_{0}^{1}(3x - 1)\cos{\dfrac{2\pi kx}{3}} dx =
+3\int_{0}^{1}x\cos{\dfrac{2\pi kx}{3}}dx - \int_{0}^{1}\cos{\dfrac{2\pi kx}{3}} dx 
+$$
+
+$$
+\int_{0}^{1}\cos{\dfrac{2\pi kx}{3}}dx = \dfrac{3}{2\pi k}\sin{\dfrac{2\pi k}{3}}
+$$
+
+$$
+\begin{aligned}
+\int_{0}^{1}x\cos{\dfrac{2\pi kx}{3}}dx &= 
+\begin{bmatrix}
+u = x & v' = \cos{\dfrac{2\pi kx}{3}} \\[1.5ex]
+u' = 1 & v = \dfrac{3}{2\pi k}\sin{\dfrac{2\pi kx}{3}}
+\end{bmatrix} = \\[1.5ex]
+&= \dfrac{3x}{2\pi k}\sin{\dfrac{2\pi kx}{3}} \Big|_0^1 - \int_{0}^{1} \dfrac{3}{2\pi k}\sin{\dfrac{2\pi kx}{3}}dx = \\[1.5ex]
+&= \dfrac{3}{2\pi k}\sin{\dfrac{2\pi k}{3}} + \Big(\dfrac{9}{4\pi^2 k^2 } \cos{\dfrac{2\pi kx}{3}}\Big) \Big|_0^1 = \\[1.5ex]
+&= \dfrac{3}{2\pi k}\sin{\dfrac{2\pi k}{3}} + \dfrac{9}{4\pi^2 k^2 }\Big(\cos{\dfrac{2\pi k}{3}} - 1\Big)
+\end{aligned}
+$$
+
+$$
+\int_{0}^{1}(3x - 1)\cos{\dfrac{2\pi kx}{3}} dx = 
+\dfrac{6}{2\pi k}\sin{\dfrac{2\pi k}{3}} + \dfrac{27}{4\pi^2 k^2 }\Big(\cos{\dfrac{2\pi k}{3}} - 1\Big)
+$$
+
+Вернемся к $a_k$:
+
+$$
+a_k = \dfrac{2}{\pi k}\sin{\dfrac{2\pi k}{3}} + \dfrac{9}{2\pi^2 k^2 }\Big(\cos{\dfrac{2\pi k}{3}} - 1\Big) - \dfrac{1}{\pi k}\sin{\dfrac{2\pi k}{3}} = 
+\dfrac{1}{\pi k}\sin{\dfrac{2\pi k}{3}} + \dfrac{9}{2\pi^2 k^2 }\Big(\cos{\dfrac{2\pi k}{3}} - 1\Big)
+$$
+
+Теперь $b_k$:
+$$
+\begin{aligned}
+b_k &= \dfrac{2}{3}\int_{0}^{3}f(x)\sin{\dfrac{2\pi kx}{3}} dx = \\
+&= \dfrac{2}{3} \Big(\int_{0}^{1}(3x - 1)\sin{\dfrac{2\pi kx}{3}} dx + \int_{1}^{3}\sin{\dfrac{2\pi kx}{3}} dx\Big)
+\end{aligned}
+$$
+
+И опять посчитаем интегральчики:
+
+$$\int_{1}^{3}\sin{\dfrac{2\pi kx}{3}}dx = -\dfrac{3}{2\pi k}\cos{\dfrac{2\pi kx}{3}} \Big|_1^3 =  
+-\dfrac{3}{2\pi k}\cos{2\pi k} + \dfrac{3}{2\pi k}\cos{\dfrac{2\pi k}{3}} = \dfrac{3}{2\pi k}\cos{\dfrac{2\pi k}{3}} - \dfrac{3}{2\pi k}$$
+
+$$
+\int_{0}^{1}(3x - 1)\sin{\dfrac{2\pi kx}{3}} dx =
+3\int_{0}^{1}x\sin{\dfrac{2\pi kx}{3}}dx - \int_{0}^{1}\sin{\dfrac{2\pi kx}{3}} dx 
+$$
+
+
+$$
+\int_{0}^{1}\sin{\dfrac{2\pi kx}{3}}dx = -\dfrac{3}{2\pi k}\cos{\dfrac{2\pi k}{3}} + \dfrac{3}{2\pi k}
+$$
+
+$$
+\begin{aligned}
+\int_{0}^{1}x\sin{\dfrac{2\pi kx}{3}}dx &= 
+\begin{bmatrix}
+u = x & v' = \sin{\dfrac{2\pi kx}{3}} \\[1.5ex]
+u' = 1 & v = -\dfrac{3}{2\pi k}\cos{\dfrac{2\pi kx}{3}}
+\end{bmatrix} = \\[1.5ex]
+&= -\dfrac{3x}{2\pi k}\cos{\dfrac{2\pi kx}{3}} \Big|_0^1 + \int_{0}^{1} \dfrac{3}{2\pi k}\cos{\dfrac{2\pi kx}{3}}dx = \\[1.5ex]
+&= -\dfrac{3}{2\pi k}\cos{\dfrac{2\pi k}{3}} + \Big(\dfrac{9}{4\pi^2 k^2 } \sin{\dfrac{2\pi kx}{3}}\Big) \Big|_0^1 = \\[1.5ex]
+&= -\dfrac{3}{2\pi k}\cos{\dfrac{2\pi k}{3}} + \dfrac{9}{4\pi^2 k^2 }\sin{\dfrac{2\pi k}{3}}
+\end{aligned}
+$$
+
+$$
+\int_{0}^{1}(3x - 1)\sin{\dfrac{2\pi kx}{3}} dx =
+-\dfrac{6}{2\pi k}\cos{\dfrac{2\pi k}{3}} + \dfrac{27}{4\pi^2 k^2 }\sin{\dfrac{2\pi k}{3}} - \dfrac{3}{2\pi k}
+$$
+
+Вернемся к $b_k$:
+
+$$
+b_k = -\dfrac{2}{\pi k}\cos{\dfrac{2\pi k}{3}} + \dfrac{9}{2\pi^2 k^2 }\sin{\dfrac{2\pi k}{3}} - \dfrac{1}{\pi k} + \dfrac{1}{\pi k}\cos{\dfrac{2\pi k}{3}} - \dfrac{1}{\pi k} = 
+-\dfrac{1}{\pi k}\cos{\dfrac{2\pi k}{3}} + \dfrac{9}{2\pi^2 k^2 }\sin{\dfrac{2\pi k}{3}} - \dfrac{2}{\pi k}
+$$
+
+Посчитаем $a_0$:
+
+$$
+a_0 = \dfrac{2}{3}\int_0^3f(x)dx = 
+\dfrac{2}{3}\Big(\int_0^1 (3x - 1)dx + \int_1^3 dx \Big)= 
+\dfrac{2}{3} \Big(\dfrac{3}{2} - 1 + 2\Big) = \dfrac{5}{3}
+$$
+
+\textbf{Итого:}
+
+$$
+a_0 = \dfrac{5}{3}
+$$
+
+$$
+a_k = \dfrac{1}{\pi k}\sin{\dfrac{2\pi k}{3}} + \dfrac{9}{2\pi^2 k^2 }\Big(\cos{\dfrac{2\pi k}{3}} - 1\Big)
+$$
+
+$$
+b_k = -\dfrac{1}{\pi k}\cos{\dfrac{2\pi k}{3}} + \dfrac{9}{2\pi^2 k^2 }\sin{\dfrac{2\pi k}{3}} - \dfrac{2}{\pi k}
+$$
+
+$$S(x) = \dfrac{5}{6} + \sum_{k = 1}^{\infty}a_k\cos{\dfrac{2\pi kx}{3}} + b_k\sin{\dfrac{2\pi kx}{3}}$$
+
+
+Применим теорему Дирихле:
+
+\begin{enumerate}
+    \item В точках, где функция непрерывна, тригонометрический ряд Фурье равен $\tilde{f}(x)$.
+    \item В точках $x_0$ вида $ \{3n: n \in \mathbb{Z} \} $, тригонометрический ряд Фурье сходится к $\dfrac{1}{2} \Big(f(x_0 + 0) + f(x_0 - 0) \Big)= 0 $
+    \item В точках $x_0$ вида $ \{3m + 1: m \in \mathbb{Z} \} $, тригонометрический ряд Фурье сходится к $\dfrac{1}{2} (1 + 2)= \dfrac{3}{2} $
+\end{enumerate}
+
+$$
+S(x) = \begin{cases} 
+            \tilde{f}(x) \text{, \hspace{5pt}} x \in \mathbb{R} \backslash \{3n, 3m + 1 \text{: } n, m \in \mathbb{Z}\}  \\[1.5ex]
+            0 \text{, \hspace{5pt}}  x \in \{3n \text{: } n \in \mathbb{Z} \} \\[1.5ex]
+            \dfrac{3}{2} \text{, \hspace{5pt}}  x \in \{3m + 1 \text{: } m \in \mathbb{Z} \}
+
+        \end{cases}
+$$
+
+Построим график:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/graph3.png}
+\end{figure}
+
+
+\subsection*{Ряд Фурье по косинусам}
+
+Продолжим функцию четным образом:
+
+$$
+f(x) = \begin{cases} 
+            1 \text{, \hspace{5pt}} x \in [-3, -1] \\
+            -3x - 1 \text{, \hspace{5pt}} x \in (-1, 0) \\
+            3x - 1 \text{, \hspace{5pt}} x \in [0, 1) \\
+            1 \text{, \hspace{5pt}} x \in [1, 3]
+
+        \end{cases}
+$$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/graph4.png}
+\end{figure}
+
+Теперь период $T = 6$. Нормализуем:
+
+$$x \in [-3, 3] \implies \dfrac{2\pi}{6}x \in [-\pi, \pi]$$
+
+Ряд Фурье:
+
+$$\dfrac{a_0}{2} + \sum_{k = 1}^{\infty}a_k\cos{\dfrac{\pi kx}{3}}$$
+
+Найдем $a_k$:
+
+$$
+\begin{aligned}
+a_k &= \dfrac{1}{3}\int_{-3}^{3}f(x)\cos{\dfrac{\pi kx}{3}} dx = \dfrac{2}{3}\int_{0}^{3}f(x)\cos{\dfrac{\pi kx}{3}} dx =\\
+&= \dfrac{2}{3} \Big(\int_{0}^{1}(3x - 1)\cos{\dfrac{\pi kx}{3}} dx + \int_{1}^{3}\cos{\dfrac{\pi kx}{3}} dx\Big)
+\end{aligned}
+$$
+
+Посчитаем интегралы:
+
+$$\int_{1}^{3}\cos{\dfrac{\pi kx}{3}}dx = - \dfrac{3}{\pi k}\sin{\dfrac{\pi k}{3}}$$
+
+
+$$
+\int_{0}^{1}(3x - 1)\cos{\dfrac{\pi kx}{3}} dx = 
+3\Big(\dfrac{3}{\pi k}\sin{\dfrac{\pi k}{3}} + \dfrac{9}{\pi^2 k^2 }\Big(\cos{\dfrac{\pi k}{3}} - 1\Big)\Big) - 
+\dfrac{3}{\pi k}\sin{\dfrac{\pi k}{3}} = 
+\dfrac{6}{\pi k}\sin{\dfrac{\pi k}{3}} + \dfrac{27}{\pi^2 k^2 }\Big(\cos{\dfrac{\pi k}{3}} - 1\Big)
+$$
+
+
+$$
+a_k = -\dfrac{2}{\pi k}\sin{\dfrac{\pi k}{3}} + \dfrac{4}{\pi k}\sin{\dfrac{\pi k}{3}} + \dfrac{18}{\pi^2 k^2 }\Big(\cos{\dfrac{\pi k}{3}} - 1\Big) = 
+\dfrac{2}{\pi k}\sin{\dfrac{\pi k}{3}} + \dfrac{18}{\pi^2 k^2 }\Big(\cos{\dfrac{\pi k}{3}} - 1\Big) 
+$$
+
+Посчитаем $a_0$:
+
+$$
+a_0 = \dfrac{2}{3}\int_{0}^{3}f(x) dx = 
+ \dfrac{2}{3} \Big(\int_{0}^{1}(3x - 1) dx + \int_{1}^{3} dx\Big) = \dfrac{5}{3}
+
+$$
+
+\textbf{Итого:}
+
+$$
+a_0 = \dfrac{5}{3}
+$$
+
+$$
+a_k = \dfrac{2}{\pi k}\sin{\dfrac{\pi k}{3}} + \dfrac{18}{\pi^2 k^2 }\Big(\cos{\dfrac{\pi k}{3}} - 1\Big) 
+$$
+
+$$\dfrac{5}{6} + \sum_{k = 1}^{\infty}a_k\cos{\dfrac{\pi kx}{3}}$$
+
+Применим теорему Дирихле:
+
+\begin{enumerate}
+    \item В точках, где функция непрерывна, тригонометрический ряд Фурье равен $\tilde{f}(x)$.
+    \item В точках $x_0$ вида $ \{6n \pm 1: n \in \mathbb{Z} \} $, тригонометрический ряд Фурье сходится к $\dfrac{1}{2} (1 + 2)= \dfrac{3}{2} $.
+\end{enumerate}
+
+$$
+S(x) = \begin{cases} 
+            \tilde{f}(x) \text{, \hspace{5pt}} x \in \mathbb{R} \backslash \{6n\pm 1 \text{: } n \in \mathbb{Z}\}  \\[1.5ex]
+            \dfrac{3}{2} \text{, \hspace{5pt}}  x \in \{6n \pm 1 \text{: } n \in \mathbb{Z} \}
+
+        \end{cases}
+$$
+
+Построим график:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/graph5.png}
+\end{figure}
+
+
+\subsection*{Ряд Фурье по синусам}
+
+Продолжим функцию нечетным образом:
+
+$$
+f(x) = \begin{cases} 
+            -1 \text{, \hspace{5pt}} x \in [-3, -1] \\
+            3x + 1 \text{, \hspace{5pt}} x \in (-1, 0) \\
+            3x - 1 \text{, \hspace{5pt}} x \in (0, 1) \\
+            1 \text{, \hspace{5pt}} x \in [1, 3]
+
+        \end{cases}
+$$
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/graph6.png}
+\end{figure}
+
+
+Период $T = 6$. 
+
+$$x \in [-3, 3] \implies \dfrac{2\pi}{6}x \in [-\pi, \pi]$$
+
+Ряд Фурье:
+
+$$ \sum_{k = 1}^{\infty}b_k\sin{\dfrac{\pi kx}{3}}$$
+
+Найдем $b_k$:
+
+$$
+\begin{aligned}
+b_k &= \dfrac{1}{3}\int_{-3}^{3}f(x)\sin{\dfrac{\pi kx}{3}} dx =
+\dfrac{2}{3}\int_{0}^{3}f(x)\sin{\dfrac{\pi kx}{3}} dx = \\
+&= \dfrac{2}{3}\Big(\int_0^1(3x - 1)\sin{\dfrac{\pi kx}{3}}dx + \int_1^3\sin{\dfrac{\pi kx}{3}}dx \Big)
+\end{aligned}
+$$
+
+Считаем интегралы:
+
+$$
+\int_1^3\sin{\dfrac{\pi kx}{3}}dx = -\dfrac{3}{\pi k}\cos{\pi k} + \dfrac{3}{\pi k}\cos{\dfrac{\pi k}{3}}=
+\dfrac{3}{\pi k}\cos{\dfrac{\pi k}{3}} - \dfrac{3}{\pi k}(-1)^k
+$$
+
+$$
+\int_0^1(3x - 1)\sin{\dfrac{\pi kx}{3}}dx = 
+3\Big(-\dfrac{3}{\pi k}\cos{\dfrac{\pi k}{3}} + \dfrac{9}{\pi^2 k^2 }\sin{\dfrac{\pi k}{3}}\Big) +\dfrac{3}{\pi k}\cos{\dfrac{\pi k}{3}} - \dfrac{3}{\pi k} = -\dfrac{6}{\pi k}\cos{\dfrac{\pi k}{3}} + \dfrac{27}{\pi^2 k^2 }\sin{\dfrac{\pi k}{3}} - \dfrac{3}{\pi k}
+$$
+
+$$
+b_k = \dfrac{2}{\pi k}\cos{\dfrac{\pi k}{3}} - \dfrac{2}{\pi k} -\dfrac{4}{\pi k}\cos{\dfrac{\pi k}{3}} + \dfrac{18}{\pi^2 k^2 }\sin{\dfrac{\pi k}{3}} - \dfrac{2}{\pi k}(-1)^k = 
+-\dfrac{2}{\pi k}\cos{\dfrac{\pi k}{3}} - \dfrac{2}{\pi k} - \dfrac{2(-1)^k}{\pi k} + \dfrac{18}{\pi^2 k^2 }\sin{\dfrac{\pi k}{3}}
+$$
+
+\textbf{Итого:}
+
+$$
+b_k = -\dfrac{2}{\pi k}\cos{\dfrac{\pi k}{3}} - \dfrac{2}{\pi k} - \dfrac{2(-1)^k}{\pi k} + \dfrac{18}{\pi^2 k^2 }\sin{\dfrac{\pi k}{3}}
+$$
+
+$$ \sum_{k = 1}^{\infty}b_k\sin{\dfrac{\pi kx}{3}}$$
+
+Применим теорему Дирихле:
+
+\begin{enumerate}
+    \item В точках, где функция непрерывна, тригонометрический ряд Фурье равен $\tilde{f}(x)$.
+    \item В точках $x_0$ вида $ \{3n: n \in \mathbb{Z} \} $, тригонометрический ряд Фурье сходится к $\dfrac{1}{2} \Big(- 1+ 1 \Big)= 0 $
+    \item В точках $x_0$ вида $ \{6n + 1: n \in \mathbb{Z} \} $, тригонометрический ряд Фурье сходится к $\dfrac{1}{2} \Big(1+ 2 \Big)= \dfrac{3}{2} $
+    \item В точках $x_0$ вида $ \{6n - 1: n \in \mathbb{Z} \} $, тригонометрический ряд Фурье сходится к $\dfrac{1}{2} \Big(-1- 2 \Big)= -\dfrac{3}{2} $
+\end{enumerate}
+
+$$
+S(x) = \begin{cases} 
+            \tilde{f}(x) \text{, \hspace{5pt}} x \in \mathbb{R} \backslash \{6n\pm 1, 3n \text{: } n \in \mathbb{Z}\}  \\[1.5ex]
+             0 \text{, \hspace{5pt}}  x \in \{3n \text{: } n \in \mathbb{Z} \} \\[1.5ex]
+            \dfrac{3}{2} \text{, \hspace{5pt}}  x \in \{6n + 1 \text{: } n \in \mathbb{Z} \} \\[1.5ex]
+            -\dfrac{3}{2} \text{, \hspace{5pt}}  x \in \{6n - 1 \text{: } n \in \mathbb{Z} \}
+
+        \end{cases}
+$$
+
+Построим график:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images/graph7.png}
+\end{figure}
+
+\section*{Численный метод}
+
+\subsection*{Графики}
+
+\subsubsection*{Общий тригонометрический ряд Фурье}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/trig_fourier_n3.png}
+        \caption{$n=3$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/trig_fourier_n10.png}
+        \caption{$n=10$}
+    \end{subfigure}
+
+    \caption{Общий тригонометрический ряд Фурье}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/trig_fourier_n30.png}
+        \caption{$n=30$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/trig_fourier_n50.png}
+        \caption{$n=50$}
+    \end{subfigure}
+
+    \caption{Общий тригонометрический ряд Фурье}
+\end{figure}
+
+\subsubsection*{Ряд Фурье по косинусам}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cos_fourier_n3.png}
+        \caption{$n=3$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cos_fourier_n10.png}
+        \caption{$n=10$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cos_fourier_n30.png}
+        \caption{$n=30$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/cos_fourier_n50.png}
+        \caption{$n=50$}
+    \end{subfigure}
+
+    \caption{Ряд Фурье по косинусам}
+\end{figure}
+
+
+\subsubsection*{Ряд Фурье по синусам}
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/sin_fourier_n3.png}
+        \caption{$n=3$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/sin_fourier_n10.png}
+        \caption{$n=10$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/sin_fourier_n30.png}
+        \caption{$n=30$}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{images/sin_fourier_n50.png}
+        \caption{$n=50$}
+    \end{subfigure}
+
+    \caption{Ряд Фурье по синусам}
+\end{figure}
+
+
+\subsection*{Выводы}
+
+\begin{enumerate}
+    \item В точках, в которых $\tilde{f}(x)$ непрерывна, ряд Фурье равен $\tilde{f}(x)$.
+    \item В точках разрыва сумма ряда равна среднему арифметическому левого и правого пределов функции.
+
+\end{enumerate}
+
+
+\end{document}
